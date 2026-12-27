@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>はるなつのおかず</title>
-<meta name="claude:search" content="架空のブラウザの中で、サービスを終了したレシピサイトのアーカイブを探索するWebページ探索型ARG。アドレスバー、戻るボタン、ブックマークを使ってレシピやプロフィールを読み、違和感を見つけていくブラウザゲーム。">
+<title>はるなつのおかず 試作</title>
+<meta name="claude:search" content="架空のブラウザの中で、サービスを終了したレシピサイトのアーカイブを探索するWebページ探索型ARGの試作版。アドレスバー、戻るボタン、ブックマークを使ってレシピやプロフィールを読み、違和感を見つけていく。8番出口や考察系ホラーのようなブラウザゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Dela+Gothic+One&family=BIZ+UDPGothic:wght@400;700&family=Hachi+Maru+Pop&family=Kosugi&family=Shippori+Mincho:wght@500;700&family=IBM+Plex+Sans+JP:wght@400;600&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+JP:wght@400;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
@@ -198,6 +198,7 @@ h2.s{font-size:19px;margin:56px 0 16px}
 .kr{display:flex;gap:8px}.kr input{flex:1;height:44px;border:1px solid light-dark(#aab0b8,#444a52);border-radius:4px;padding:0 10px;font-size:16px;background:var(--bg)}.kr button{border:0;background:#3a3d42;color:#fff;border-radius:4px;padding:0 18px;cursor:pointer}
 .kty p span{display:inline-block;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.2}}
 .kr button:disabled,.kr input:disabled{opacity:.5}
+.hintbox{display:grid;gap:8px;margin-top:4px;font-size:14px}.hintbox button.hb{height:auto;justify-self:start;background:none;color:var(--dim);border:1px dashed light-dark(#aab0b8,#555b63);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}.hintbox button.hb:disabled{opacity:.5;cursor:default}.hintbox ol{margin:0;padding-left:1.4em;display:grid;gap:4px;color:var(--ink)}.hintbox li.ans{font-weight:700}
 .ksys{background:light-dark(#e7f5ec,#15281c);padding:12px 14px;border-radius:6px}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity 2.8s ease,transform 2.8s ease}.reveal.in{opacity:1;transform:none}
 .gochi{text-align:center;font-size:clamp(22px,4vw,30px);margin:72px 0 24px;color:var(--indigo)}
@@ -455,7 +456,7 @@ function pAbout(){
   return {title:'運営会社について | おうちレシピノート',html:site(main)};
 }
 function pKanri(err){
-  return {title:'管理画面 | おうちレシピノート',html:`<div class="kan"><form data-login><b>おうちレシピノート 管理画面</b><label>スタッフID<input id="kid" name="id" autocomplete="off"></label><label>パスワード<input id="kpw" name="pw" type="password"></label>${err?'<p class="er">IDまたはパスワードが違います</p>':''}<button>ログイン</button><a href="#" class="kb" data-back>← 戻る</a></form></div>`};
+  return {title:'管理画面 | おうちレシピノート',html:`<div class="kan"><form data-login><b>おうちレシピノート 管理画面</b><label>スタッフID<input id="kid" name="id" autocomplete="off" value="${err==='pw'?esc(st.kid||''):''}"></label><label>パスワード<input id="kpw" name="pw" type="password"></label>${err?`<p class="er">${({pw:'パスワードが違います。(スタッフIDは合っています)<br>パスワードは8桁の数字です。',id:'スタッフIDが違います。(パスワードは合っています)<br>スタッフIDはローマ字で入力してください。'})[err]||'スタッフIDとパスワードが違います。<br>スタッフIDはローマ字、パスワードは8桁の数字です。'}</p>`:''}<button>ログイン</button><a href="#" class="kb" data-back>← 戻る</a></form></div>`};
 }
 const RIKUJO={u:'https://nagisakikita-rikujo.example/',t:'凪崎北高校 陸上部ブログ',p:'凪崎北高校陸上競技部の活動記録です。県大会結果報告、記録会など。'};
 const NATSU={u:'https://natsunohashiru.example/',t:'なつのはしる日記',p:'高校に入って陸上部に入りました！ 短距離です。お姉ちゃんに「ブログとかどうせ三日坊主でしょ」って言われたので…'};
@@ -531,7 +532,7 @@ function pMatome(){
 function pEng(){
   const body=[
    ...(st.done?[post('2026年12月','投稿が止まりました',['久しぶりに管理画面を開きました。あのアカウントの投稿が、止まっていました。','最後の投稿は「シーフードカレー(えび抜き)」。下書きのまま、ずっと残っていたものです。','受信箱には、誰かがやりとりした記録が残っていました。わたしではありません。','どなたか存じませんが、ありがとうございました。たぶん、これでよかったんだと思います。','このブログも、これで最後にします。'])]:[]),
-   post('2025年9月','もう見ないことにした',['あれから何度か管理画面を開いたけど、投稿は止まりません。もう見ないことにしました。','ネットでは「2月30日のレシピ」って怪談扱いされているらしいです。勘弁してほしい。','あと、いまさら気づいたんですが、管理画面のパスワード、サービス開始日のままでした。セキュリティ的に最悪です。でも、もう触りたくないです。']),
+   post('2025年9月','もう見ないことにした',['あれから何度か管理画面を開いたけど、投稿は止まりません。もう見ないことにしました。','ネットでは「2月30日のレシピ」って怪談扱いされているらしいです。勘弁してほしい。','あと、いまさら気づいたんですが、管理画面のパスワード、サービス開始日のままでした。スタッフIDも自分の名字そのまま。セキュリティ的に最悪です。でも、もう触りたくないです。']),
    post('2025年3月','変なことが起きている',['書くか迷ったけど、書きます。','サービスは終了して、投稿の機能も止めています。なのに、ひとつのアカウントだけ、投稿が増えています。','ログを見たら、投稿日が2月30日になっていました。ログインの記録はありません。','バグだと思いたいです。']),
    post('2024年4月','おうちレシピノートを閉じました',['3月31日で、「おうちレシピノート」はサービスを終了しました。立ち上げから16年。最初は社員3人で、投稿が1日10件もあれば喜んでいました。','たくさんの家庭のごはんを見せてもらいました。ありがとうございました。','ちなみに、過去のレシピは閲覧だけできる形で残しています。旧管理画面もデータ保全のため、/kanri/ のまま残してあります。まあ、もう誰も見ないと思いますが。']),
    post('2023年10月','おうちレシピノートを終わらせることにしました',['悩んだ末、来年3月でサービスを終了することにしました。大きなレシピサービスが増えて、うちのような小さなサイトを続けるのが難しくなりました。','過去のレシピは、終了後も閲覧だけできる形で残す予定です。']),
@@ -678,14 +679,14 @@ function kDraft(e){
 }
 const HMSG=[
 ['消さないでください。\nまだ書きかけなんです。'],
-['作り方が、思い出せないの。\nあの子のために書いてたのに。\n\nまず、なにをどうやって買えばよかったんだっけ。\nルーも、いかも、あさりも。'],
+['作り方が、思い出せないの。\nあの子のために書いてたのに。\n\nまず、お買いもの。\nルーも、いかも、あさりも、そのままカゴに入れちゃだめなの。\n手にとったら、いつもなにをしてたんだっけ。'],
 ['それから、あの子のぶんには、なにを入れちゃいけないんだったかしら。'],
 ['お鍋は、いつもどうしてたんだっけ。'],
 ['これ、誰のぶんだったっけ。'],
 ['ありがとう。\nやっと書けた。\n\nあの子に届けてください。']];
 function judge(stage,t){
   const s=t.replace(/[\s　、。！!？?「」]/g,'');
-  if(stage===1) return /裏|表示|ラベル|うら/.test(s)?['ok','そうだった。裏を見てから買うの。いつも、そうしてた。']:['ng','そうだったかしら。もっと、いつもしてたことがあった気がする。'];
+  if(stage===1) return /裏|表示|ラベル|うら|ウラ|成分|原材料|アレルギー|ひっくり返|確認|チェック/.test(s)?['ok','そうだった。裏を見てから買うの。いつも、そうしてた。']:['ng','そうだったかしら。あの子のぶんは、買うときにいつも気をつけてたの。'];
   if(stage===2) return /えび|エビ|海老|甲殻|海老/.test(s)?['ok','そう、えび。あの子は、えびが食べられないの。']:['ng','それじゃ、だめな気がするの。'];
   if(stage===3) return /取り分け|とりわけ|取りわけ|別/.test(s)?['ok','そうね。いつも、ひと鍋だけ別にしてた。\nでも、今度は取り分けなくていいの。えびは使わないから。みんな同じお鍋にしたかったの。']:['ng','ちがう気がする。もっと、ちゃんとしてた。'];
   if(stage===4){
@@ -697,12 +698,23 @@ function judge(stage,t){
   }
   return ['ok',''];
 }
+const HINTS={
+q1:['なにか返事をしてみよう。どんな言葉でもだいじょうぶ。','「消さないよ」など、話を聞く気持ちを伝えてみよう。','どんな返事でも次に進むよ。'],
+q2:['春江さんのレシピの「材料」欄を見てみよう。買ってきたものだけで作ったレシピがあるよ。','おにぎり(2022年)の材料に「裏の表示を見てから」と書いてある。下書きのカレールーにも同じようなことが。','答え：裏の表示を見る'],
+q3:['家族のなかに、食べられないものがある人がいた。つぶやいったーの、ちはの昔のつぶやきを見てみよう。','2013年の学食のつぶやき：「甲殻類アレルギー」。削除済みのえびフライのレシピも参考に。','答え：えび'],
+q4:['2013年のシーフードカレーのレシピの「作り方」を読んでみよう。','「えびを入れる前に、ひと鍋だけ別に取り分けておきます」','答え：取り分ける'],
+q5:['いつもの皿は、仏壇とは別に置かれていた。まとめスレの「陰膳」の話を読んでみよう。','陰膳は、家を出て、まだ帰ってきていない家族のためのごはん。ちゃんと名前で呼んであげて。','答え：ちはる']};
+function hintBox(k){
+  const h=HINTS[k]; if(!h) return '';
+  const lv=(st.hints||{})[k]||0;
+  return `<div class="hintbox" data-hk="${k}">${lv?`<ol>${h.slice(0,lv).map((t,i)=>`<li${i===2?' class="ans"':''}>${esc(t)}</li>`).join('')}</ol>`:''}<button type="button" class="hb" data-act="hint"${lv>=h.length?' disabled':''}>${lv===0?'ヒントを見る':lv===h.length-1?'答えを見る':lv>=h.length?'ヒントはここまで':'もうひとつヒント'}</button></div>`;
+}
 function kInbox(){
   if(!st.inbox) return kShell('受信箱',`<h1>お問い合わせ受信箱</h1><p class="kdim">お問い合わせはありません。</p>`);
   st.read=true; const th=st.thread||[];
   const box=(from,t,me)=>`<div class="km${me?' me':''}"><small>${me?'takahashi':'はるなつのおかず'}${me?'':'　2月30日'}</small><p>${esc(t).replace(/\n/g,'<br>')}</p></div>`;
   const typing=st.typing?`<div class="km kty"><small>はるなつのおかず</small><p>入力中<span>⋯</span></p></div>`:'';
-  const form=st.done?`<p class="ksys">下書きが公開されました。<a href="#" data-go="${SITE}/recipe/h14">レシピを見る</a></p>`:`<form data-reply class="kr"><input id="krin" name="t" autocomplete="off" aria-label="返信" placeholder="返信を入力"${st.busy?' disabled':''}><button${st.busy?' disabled':''}>送信</button></form>`;
+  const form=st.done?`<p class="ksys">下書きが公開されました。<a href="#" data-go="${SITE}/recipe/h14">レシピを見る</a></p>`:`<form data-reply class="kr"><input id="krin" name="t" autocomplete="off" aria-label="返信" placeholder="返信を入力"${st.busy?' disabled':''}><button${st.busy?' disabled':''}>送信</button></form>${hintBox('q'+(st.stage||1))}`;
   return kShell('受信箱',`<h1>お問い合わせ受信箱</h1><p class="kdim">件名：お問い合わせ　差出人：会員「はるなつのおかず」</p><div class="kth">${th.map(([w,t])=>box(w,t,w==='me')).join('')}${typing}</div>${form}`);
 }
 function pFinal(){
@@ -815,13 +827,14 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-back]')){e.preventDefault();bk.click();return}
   const a=e.target.closest('[data-go]'); if(a){e.preventDefault();go(a.dataset.go);return}
   const act=e.target.closest('[data-act]')?.dataset.act;
+  if(act==='hint'){e.preventDefault();const box=e.target.closest('.hintbox'),k=box.dataset.hk;st.hints={...(st.hints||{})};st.hints[k]=Math.min(HINTS[k].length,(st.hints[k]||0)+1);box.outerHTML=hintBox(k);return}
   if(act==='delacct'){e.preventDefault();go(`${K}/member/harunatsu?e=draft`);return}
   if(act==='deldraft'){e.preventDefault();if(!st.inbox){st.inbox=true;st.stage=1;st.thread=[['h',HMSG[0][0]]]}go(`${K}/draft?e=fail`);return}
   if(e.target.id==='restart'){st={hist:[`${SITE}/`],idx:0,seen:[]};show()}
 });
 document.addEventListener('submit',e=>{
   const f=e.target;
-  if(f.matches('[data-login]')){e.preventDefault();const ok=f.id.value.trim()==='takahashi'&&f.pw.value==='20080401';if(ok)st.auth=true;go(ok?`${SITE}/kanri/dashboard`:`${SITE}/kanri/?e=1`);return}
+  if(f.matches('[data-login]')){e.preventDefault();const iok=f.id.value.trim()==='takahashi',pok=f.pw.value==='20080401',ok=iok&&pok;st.kid=iok?'takahashi':'';if(ok)st.auth=true;go(ok?`${SITE}/kanri/dashboard`:`${SITE}/kanri/?e=${iok?'pw':pok?'id':'both'}`);return}
   if(f.matches('[data-reply]')){e.preventDefault();const t=f.t.value.trim();if(!t)return;reply(t);return}
   if(f.matches('[data-ts]')){e.preventDefault();const q=f.q.value.trim();if(q)go(`${TS}/search?q=${encodeURIComponent(q)}`);return}
   if(f.matches('[data-se]')){e.preventDefault();const q=f.q.value.trim();if(q)go(`https://search.example/?q=${encodeURIComponent(q)}`)}
